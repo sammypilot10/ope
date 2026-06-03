@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Ope 🥺</title>
+    <!-- Google Fonts: Elegant Serifs, Handwritten Scripts, and Clean Sans-Serif -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- CUSTOM CURSOR TRAIL -->
+    <div id="cursor-dot" class="cursor-element"></div>
+    <div id="cursor-ring" class="cursor-element"></div>
+
+    <!-- LOADER SCREEN -->
+    <div id="loader">
+        <div class="loader-icon-wrap">
+            <svg class="loader-svg" viewBox="0 0 100 100">
+                <!-- Self-drawing heart outline -->
+                <path class="heart-path" d="M 50,30 
+                         A 20,20 0,0,1 90,50 
+                         Q 90,75 50,95 
+                         Q 10,75 10,50 
+                         A 20,20 0,0,1 50,30 Z" />
+            </svg>
+        </div>
+        <h1 class="loader-name">Ope</h1>
+        <p class="loader-text">Something special is loading for you...</p>
+    </div>
+
+    <!-- CANVAS BACKGROUNDS -->
+    <canvas id="particle-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- FLOATING CONTROLS -->
+    <button id="audioBtn" class="floating-btn" title="Toggle romantic soundtrack">
+        <span class="music-note">♪</span>
+        <span class="pulse-ring"></span>
+    </button>
+
+    <!-- MAIN APP STRUCTURE -->
+    <main>
+        
+        <!-- SECTION 1: OPENING -->
+        <section id="section-opening" class="active-sec">
+            <div class="glow-orb" id="orb-1"></div>
+            <div class="opening-photo-wrap">
+                <img src="images/ope_hero.jpg" alt="Ope Portrait" class="opening-photo">
+            </div>
+            <div class="opening-content">
+                <h1 class="opening-name">Ope</h1>
+                <p class="opening-sub">A CELEBRATION OF YOU</p>
+                <div class="gold-divider"></div>
+                <blockquote class="opening-quote">
+                    "Some people bring a light so great to the world that even after they have gone, the light remains."
+                </blockquote>
+            </div>
+            
+            <a href="#section-story" class="scroll-hint" aria-label="Scroll to next section">
+                <span>Discover</span>
+                <div class="scroll-arrow"></div>
+            </a>
+        </section>
+
+        <!-- SECTION 2: STORY -->
+        <section id="section-story">
+            <div class="story-grid">
+                <div class="story-photo-frame reveal-l">
+                    <img src="images/ope_story.jpg" alt="Memory Lane" class="story-photo tilt-card">
+                    <span class="story-tag">Unforgettable Moments</span>
+                </div>
+                <div class="story-text-wrap reveal-r">
+                    <span class="section-eyebrow">OUR PATHWAY</span>
+                    <h2 class="section-h2">A beautiful journey <em>written in gold</em></h2>
+                    <div class="body-text">
+                        <p>Every story has its special chapters, and yours is my favorite. From the very first conversations to the laughs and quiet understandings, every moment has added a beautiful thread to the tapestry of us.</p>
+                        <p>Ope, you possess a rare grace and a sparkling presence that transforms ordinary moments into extraordinary memories. This page is a tiny reflection of the beauty you bring into the world every single day.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: LOVE (THE ENVELOPE) -->
+        <section id="section-love">
+            <div class="love-inner">
+                <span class="section-eyebrow reveal">FROM THE HEART</span>
+                <h2 class="section-h2 reveal d1">A little letter <em>for you</em></h2>
+                
+                <!-- ENVELOPE COMPONENT -->
+                <div class="envelope-container reveal d2">
+                    <div class="envelope-wrapper">
+                        <!-- Envelope Flap -->
+                        <div class="envelope-flap"></div>
+                        <!-- Envelope Front/Pocket -->
+                        <div class="envelope-pocket"></div>
+                        
+                        <!-- The Letter Inside -->
+                        <div class="letter">
+                            <div class="letter-scroll-wrap">
+                                <img src="images/ope_love.jpg" alt="Love Note Photo" class="letter-photo">
+                                <div class="gold-line"></div>
+                                <div class="letter-text">
+                                    <p class="letter-salutation">Dearest Ope,</p>
+                                    <p>Happy Birthday, my wonderful one. When I think of you, I think of warmth, of laughter, and of a peaceful comfort that makes everything else fade into the background.</p>
+                                    <p>You inspire me to see the magic in simple things, and your smile is the sweetest anchor. On this special day, my deepest wish is for your heart to be filled with the same boundless joy that you give so freely to everyone around you.</p>
+                                    <p>May this new chapter bring you endless growth, beautiful adventures, and all the love you so richly deserve.</p>
+                                    <p class="letter-signoff">With all my love,</p>
+                                    <span class="letter-signature">Ope's Admirer</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Wax Seal Button -->
+                        <div class="wax-seal-btn" id="sealBtn" title="Click to open letter">
+                            <svg class="wax-seal-svg" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" class="seal-outer" />
+                                <circle cx="50" cy="50" r="38" class="seal-inner" />
+                                <!-- Heart in the middle -->
+                                <path d="M 50,37 
+                                         A 10,10 0,0,1 70,47 
+                                         Q 70,62 50,75 
+                                         Q 30,62 30,47 
+                                         A 10,10 0,0,1 50,37 Z" class="seal-heart" />
+                            </svg>
+                            <span class="seal-prompt">Open</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: BIRTHDAY -->
+        <section id="section-birthday">
+            <div class="birthday-card reveal">
+                <img src="images/ope_birthday.jpg" alt="Happy Birthday" class="bday-photo tilt-card">
+                <h2 class="bday-h2">Happy Birthday</h2>
+                <h3 class="bday-sub-h2">Ope</h3>
+                <div class="bday-emojis">
+                    <span>✨</span>
+                    <span>🎂</span>
+                    <span>💖</span>
+                    <span>🎉</span>
+                    <span>✨</span>
+                </div>
+                <p class="bday-desc">Hover or click anywhere around here to launch birthday stardust!</p>
+            </div>
+        </section>
+
+        <!-- SECTION 5: THE MOVE -->
+        <section id="section-move">
+            <div class="move-inner">
+                <div class="move-photo-wrap reveal">
+                    <img src="images/ope_move.jpg" alt="Taking The Move" class="move-photo tilt-card">
+                </div>
+                
+                <div class="move-content reveal d1">
+                    <h2 class="section-h2">One last question... <em>the move</em></h2>
+                    <div class="move-text">
+                        <p>We've shared so many wonderful steps to get here, and now it's time to take the next one.</p>
+                        <p class="move-ask">Will you go on this beautiful next adventure with me? 🥺</p>
+                    </div>
+                    
+                    <!-- DECISION BUTTONS -->
+                    <div class="decision-buttons">
+                        <button id="btn-yes" class="decision-btn yes-btn">Yes, absolutely! ✨</button>
+                        <button id="btn-no" class="decision-btn no-btn">No... 😢</button>
+                    </div>
+                </div>
+
+                <!-- SUCCESS CELEBRATION BOX -->
+                <div id="success-box" class="success-box-hidden">
+                    <div class="success-glow"></div>
+                    <span class="move-heart">❤️</span>
+                    <h3 class="success-title">You said YES!</h3>
+                    <p class="success-desc">My heart is officially dancing. Thank you for choosing this adventure with me. Press play on the music control to listen to a sweet tune crafted just for us.</p>
+                    <span class="move-sig">Forever Yours</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026. Handcrafted with love for Ope. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>
